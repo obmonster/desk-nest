@@ -36,3 +36,25 @@ dotnet run
 ```
 
 建议只用临时测试目录调试后续的移动、复制和删除功能。
+
+## 生成安装程序
+
+安装 Inno Setup 6：
+
+```powershell
+winget install --id JRSoftware.InnoSetup -e
+```
+
+运行一键打包脚本：
+
+```powershell
+.\scripts\package.ps1
+```
+
+脚本会先发布自包含的 Windows x64 单文件程序，再生成安装器：
+
+```text
+bin\Installer\DeskNest-Setup-1.0.0-win-x64.exe
+```
+
+安装器默认安装到当前用户的 `%LOCALAPPDATA%\Programs\DeskNest`，无需管理员权限，并提供开始菜单快捷方式、可选桌面快捷方式和卸载入口。
