@@ -9,6 +9,11 @@
     <Version>1.0.0</Version>
     <Product>DeskNest</Product>
     <Description>Windows 桌面文件夹分组工具</Description>
+    <ApplicationIcon>Assets\DeskNest.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\DeskNest.ico" />
+  </ItemGroup>
 
 </Project>

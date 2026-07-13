@@ -14,6 +14,7 @@ DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=..\bin\Installer
 OutputBaseFilename={#MyAppName}-Setup-{#MyAppVersion}-win-x64
+SetupIconFile=..\Assets\DeskNest.ico
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
