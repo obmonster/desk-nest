@@ -1,4 +1,4 @@
-# Desktop Groups
+# DeskNest
 
 一个使用 C#、.NET 8 和 WPF 编写的 Windows 桌面分组工具原型。
 
@@ -21,7 +21,7 @@ dotnet --version
 
 Visual Studio：
 
-1. 打开 `DesktopGroups.csproj`。
+1. 打开 `DeskNest.csproj`。
 2. 在 `MainWindow.xaml.cs` 的 `ChooseFolder_Click` 或 `LoadFolder` 方法内设置断点。
 3. 按 `F5` 启动调试。
 4. 选择一个测试文件夹，观察断点和“局部变量”窗口。

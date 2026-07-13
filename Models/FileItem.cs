@@ -1,4 +1,4 @@
-namespace DesktopGroups.Models;
+namespace DeskNest.Models;
 
 public sealed class FileItem
 {

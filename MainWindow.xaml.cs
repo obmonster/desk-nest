@@ -3,10 +3,10 @@ using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Input;
-using DesktopGroups.Models;
+using DeskNest.Models;
 using Microsoft.Win32;
 
-namespace DesktopGroups;
+namespace DeskNest;
 
 public partial class MainWindow : Window
 {

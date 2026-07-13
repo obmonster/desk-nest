@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace DesktopGroups;
+namespace DeskNest;
 
 public partial class App : Application
 {
