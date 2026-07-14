@@ -1,41 +1,37 @@
 # DeskNest
 
-一个使用 C#、.NET 8 和 WPF 编写的 Windows 桌面分组工具原型。
+DeskNest 是使用 C#、.NET 8 和 WPF 编写的轻量 Windows 桌面围栏工具。它不修改 Windows 原生桌面图标，而是用独立透明窗口显示指定文件夹中的项目。
 
-当前版本用于验证最小流程：选择文件夹、列出内容、刷新，以及双击调用系统默认程序打开项目。
+当前版本提供：
+
+- 多个独立的半透明桌面分组；
+- Windows Shell 真实文件、文件夹及快捷方式图标；
+- 首次运行自动创建“程序”和“文件夹”分组；
+- “程序”分组合并用户桌面与公共桌面；
+- 自定义分组名称和来源文件夹；
+- 双击打开文件或文件夹；
+- 从桌面或资源管理器拖入项目时只保存引用，不移动原文件；
+- 支持拖动图标调整顺序，并自动保存排列；
+- 拖动、缩放、折叠和展开分组；
+- 自动监听文件夹内容变化；
+- 通过分组右键菜单完成配置和退出；
+- 自动保存各分组的名称、文件夹、位置、尺寸和折叠状态。
+
+用户配置保存在：
+
+```text
+%LOCALAPPDATA%\DeskNest\settings.json
+```
 
 ## 开发环境
 
-安装以下任一组合：
-
-- Visual Studio 2022 Community，并选择“.NET 桌面开发”工作负载；
-- .NET 8 SDK，以及支持 C# 的编辑器。
-
-验证 SDK：
-
-```powershell
-dotnet --version
-```
-
-## 运行与调试
-
-Visual Studio：
-
-1. 打开 `DeskNest.csproj`。
-2. 在 `MainWindow.xaml.cs` 的 `ChooseFolder_Click` 或 `LoadFolder` 方法内设置断点。
-3. 按 `F5` 启动调试。
-4. 选择一个测试文件夹，观察断点和“局部变量”窗口。
-5. 使用 `Ctrl+F5` 可不附加调试器运行。
-
-命令行：
+安装 .NET 8 SDK，或使用带有“.NET 桌面开发”工作负载的 Visual Studio 2022。
 
 ```powershell
 dotnet restore
 dotnet build
 dotnet run
 ```
-
-建议只用临时测试目录调试后续的移动、复制和删除功能。
 
 ## 生成安装程序
 
@@ -45,16 +41,20 @@ dotnet run
 winget install --id JRSoftware.InnoSetup -e
 ```
 
-运行一键打包脚本：
+最简单的方式是在项目根目录双击：
+
+```text
+publish.bat
+```
+
+运行打包脚本：
 
 ```powershell
 .\scripts\package.ps1
 ```
 
-脚本会先发布自包含的 Windows x64 单文件程序，再生成安装器：
+安装包输出到：
 
 ```text
 bin\Installer\DeskNest-Setup-1.0.0-win-x64.exe
 ```
-
-安装器默认安装到当前用户的 `%LOCALAPPDATA%\Programs\DeskNest`，无需管理员权限，并提供开始菜单快捷方式、可选桌面快捷方式和卸载入口。
